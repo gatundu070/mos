@@ -1,0 +1,18 @@
+{
+  "name": "mos-server",
+  "version": "1.0.0",
+  "description": "A real-time tournament application where players pay an entry fee and compete for the prize pool after house rake deduction",
+  "author": "Brian Gatundu Mwema",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node ./dist/server.js ",
+    "dev": "tsx watch ./src/server.ts",
+    "test": "vitest"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
