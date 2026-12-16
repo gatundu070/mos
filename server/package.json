@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "A real-time tournament application where players pay an entry fee and compete for the prize pool after house rake deduction",
   "author": "Brian Gatundu Mwema",
-  "type": "commonjs",
+  "type": "module",
   "main": "server.js",
   "scripts": {
     "build": "tsc",
@@ -13,6 +13,16 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
-    "typescript": "^7.0.2"
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "drizzle-orm": "^0.45.4",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
   }
 }
