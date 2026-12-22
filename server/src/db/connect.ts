@@ -1,8 +1,10 @@
 import { Pool } from "pg";
 import { drizzle } from "drizzle-orm/node-postgres";
+import { env } from "../config/env.js";
+import { sleep } from "../utils/sleep.js";
 
 export const pool = new Pool({
-  connectionString: "postgres://mos_user:gatundu@localhost:5432/mos",
+  connectionString: env.DATABASE_URL,
 });
 export const db = drizzle({ client: pool });
 
@@ -28,7 +30,8 @@ export async function connectDb(): Promise<void> {
         `Database connection attempt ${retries + 1}/${MAX_RETRIES} failed: ${errMsg}. ` +
           `Retrying in ${backOffDelayMs / 1000}s...`,
       );
-      await new Promise((res) => setTimeout(res, backOffDelayMs));
+
+      await sleep(backOffDelayMs);
       retries++;
     }
   }
