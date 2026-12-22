@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { generateMultiplier } from "../generator.js";
+import { generateMultiplier, generateServerSeed } from "../generator.js";
 
 const validParams = {
   serverSeed: "server-seed",
   clientSeed: "client-seed",
 };
 
-describe("generateMultiplier", () => {
+describe("GenerateMultiplier", () => {
   describe("validation", () => {
     it("throws on an empty server seed", () => {
       expect(() =>
@@ -138,6 +138,53 @@ describe("generateMultiplier", () => {
         });
         expect(multiplier).toBe(1);
       }
+    });
+  });
+});
+
+describe("GenerateServerSeed", () => {
+  describe("return shape", () => {
+    it("returns only serverSeed and serverSeedHash", () => {
+      const result = generateServerSeed();
+
+      expect(Object.keys(result).sort()).toEqual([
+        "serverSeed",
+        "serverSeedHash",
+      ]);
+    });
+  });
+
+  describe("serverSeed", () => {
+    it("is an unpadded base64url string", () => {
+      const { serverSeed } = generateServerSeed();
+
+      expect(serverSeed).toMatch(/^[A-Za-z0-9_-]+$/);
+    });
+
+    it("encodes exactly 24 random bytes", () => {
+      const { serverSeed } = generateServerSeed();
+
+      expect(serverSeed).toHaveLength(32);
+    });
+
+    it("is unique across many calls", () => {
+      const sampleSize = 1000;
+      const seeds = new Set(
+        Array.from(
+          { length: sampleSize },
+          () => generateServerSeed().serverSeed,
+        ),
+      );
+
+      expect(seeds.size).toBe(sampleSize);
+    });
+  });
+
+  describe("serverSeedHash", () => {
+    it("is a 64-character lowercase hex string", () => {
+      const { serverSeedHash } = generateServerSeed();
+
+      expect(serverSeedHash).toMatch(/^[a-f0-9]{64}$/);
     });
   });
 });

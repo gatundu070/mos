@@ -61,3 +61,21 @@ export function generateMultiplier(
 
   return { serverSeed, clientSeed, roundHash, multiplier: finalMultiplier };
 }
+
+export interface ServerSeedPair {
+  serverSeed: string;
+  serverSeedHash: string;
+}
+
+export const NUM_BYTES = 24;
+
+export function generateServerSeed(): ServerSeedPair {
+  const serverSeed = crypto.randomBytes(NUM_BYTES).toString("base64url");
+
+  const serverSeedHash = crypto
+    .createHash("sha256")
+    .update(serverSeed)
+    .digest("hex");
+
+  return { serverSeed, serverSeedHash };
+}
